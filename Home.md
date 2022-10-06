@@ -15,7 +15,7 @@ Each covergroup specification can include,
                   .....  
                 endgroup     
 
-###1. Covergroup defined inside a module     
+### 1. Covergroup defined inside a module     
   
 When we define a cover group inside a module it is easy to access data values and there is no need for instantiation and handle creatioin, instead we can use the covergroup_name to execute the respective coverpoints. In order to use cover group we need to create an object using `new` function.   
 * **Syntax:**  
