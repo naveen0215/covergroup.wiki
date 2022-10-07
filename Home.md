@@ -377,7 +377,38 @@ In this example the coverpoint is defined for variable 'a' and only if the condi
                  end   
 In the above example if and else statements are used to explain `start` and `stop` functions. This functions can be called anywhere within the procedural code. In general stop and start functions are defined in handle.start() or handle.stop() manner. 
 
+**Example:**  
 
+                     covergroup cgrp;
+                        c1: coverpoint s.a;
+                        c2: coverpoint s.b;
+                        endgroup
+                  module cvgrp_start_stop;
+                             cgrp cg;
+                      initial begin
+                          c = new();
+                          for(int i=0;i<6;i++) begin
+                               void'(s.randomize());
+                               cg.sample();
+                                $display("a=%d ; b=%d ; coverage = %0.2f",s.a,s.b,cg.get_inst_coverage());
+                                if (c.get_inst_coverage()>65)begin
+                                c.stop;
+                                 $display("if coverage%% is greater than 65%%,stop executing covergroup");
+                               end
+                            end
+In this example the variables a and b are declared inside class. To access those variables from class we created an object with the handle (here handle for class is 's'). After triggering the covergroup the coverage percentage is getting displayed. If the coverage is beyond 65% the execution of coverage crop is stopped using `cg.stop` (group_handle_name.stop) function. Hence the coverage percentage will remain constant, even if new values are assigned to variables the coverpoint ignores those values and shows the previous percentage. Execution can be triggered and continued by using `cg.start` (group_handle.start) function.
+
+
+
+
+Here variable a can have 8 values that is [0-7] and variable 'b' can have 2 values that is 0 and 1. 
+* During 1st iteration a=0 and b=0; coverage of c1 is (1/8)*100 = 12.5% and coverage of c2 is (1/2)*100 = 50% ; therefore average of c1 and c2 is (12.5+
+50)/2 = 31.25%.   
+* During 2nd iteration a=1 and b=1; coverage of c1 is (2/8)*100 = 25% and coverage of c2 is (2/2)*100 = 100% ; therefore average of c1 and c2 is (25+
+100)/2 = 62.50%.    
+* During 3rd iteration a=6 and b=0; coverage of c1 is (3/8)*100 = 37.5% and coverage of c2 is (2/2)*100 = 100% ; therefore average of c1 and c2 is (25+
+100)/2 = 68.75%.   
+* Execution of coverpoints are stopped and hence the coverage precentage remains unchanged. Even though new values of a and b are assigned they are ignored and coverage will not be calculated. 
 
 
 
@@ -388,7 +419,28 @@ In the above example if and else statements are used to explain `start` and `sto
 ### Cross Coverage   
 
 Cross Coverage is specified between the cover points or variables. Cross coverage is specified using the cross construct.    
-Expressions cannot be used directly in a cross; a coverage point must be explicitly defined first.
+Expressions cannot be used directly in a cross. cross coverage can be measured for two or more cover points at the same time. if we are measuring cross coverage of a variable with N values, and of another with M values, internally there will be N * M  bins to store all the combinations of 'NM'.
+
+**Syntax:**   
+
+                     covergroup covergroup_name;
+                             label1: coverpoint var1;
+                             label2: coverpoint var2;
+                             label3:cross label1,label2;
+                       endgroup
+**Example:**  
+    
+                        covergroup cg;
+                            c1: coverpoint a;
+                            c2: coverpoint b;
+                            c3: cross c1,c2;
+                         endgroup
+                          cg = new();  
+
+In this example the cross coverage is carried out between coverpoint c1 and c2. variable a and b are of single bit and hence it can have values either 0 or 1. After execution of c1 and c2, cross of those cover points are calculated by creating a*b implicit bins. Since a and b have 2 values each the cross of this variables will have (2*2)4 bins.  
+ 
+
+
        
     
 
