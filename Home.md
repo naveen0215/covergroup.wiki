@@ -1,4 +1,4 @@
-In system verilog covergroup is a user-defined type that encapsulates the specifications of coverage model. It must be instantiated for it to collect data. This is similar to a class, they can be defined once and instantiated multiple times at different places using `new` function.   
+In system, a verilog covergroup is a user-defined type that encapsulates the specifications of the coverage model. It must be instantiated for it to collect data. This is similar to a class, they can be defined once and instantiated multiple times at different places using `new` function.   
 We generally use the sample function to trigger the coverage group explicitly. If we don't sample this cover group then functional coverage will term it as zero functions covered. 
    
 
@@ -26,10 +26,10 @@ The below example shows declaration and execution of cover group.
 
               initial begin
              repeat (5)begin
-               a=$random();
-               b=$random();
-               cg.sample();      
-                $display("a=%d ; b=%d ; coverage = %.2f",a,b,cg.get_inst_coverage());    
+              a=$random();
+              b=$random();
+              cg.sample();      
+              $display("a=%d ; b=%d ; coverage = %.2f",a,b,cg.get_inst_coverage());    
 
 A cover group is created and 'cgrp' is the instance given to the covergroup. c1 and c2 are the labels given to the cover points, and a and b are the variables declared. A handle is created for covergroup with a user-defined name, here that is 'cg'. using handle name an object is created using the `new` function. a and b variables are randomized to have different values for 5 iterations and during this randomization, the cover group is triggered using the `sample` function, and functional coverage is displayed using the `handle.get_inst_coverage()` function.  
 
@@ -78,11 +78,11 @@ When we define a cover group inside a module it is easy to access data values an
 **Example :**   
     
                            module cvgrp_inside_mod;
-                               covergroup cgrp ;
+                               covergroup cvgrp ;
                                      c1: coverpoint p.a;
                                      c2: coverpoint p.b ;
                                 endgroup
-                                 cgrp cg;
+                                 cvgrp cg;
                            initial begin
                               cg=new;
                            repeat (5) begin
@@ -90,7 +90,7 @@ When we define a cover group inside a module it is easy to access data values an
                              cg.sample();
                              $display ("a=%d ; b=%d ; coverage =%.2f",p.a,p.b,cg.get_inst_coverage());     
 
-Here cover group is defined inside module where as the variable are declared inside class. c1 and c2 are the labels given to the cover points, p.a and p.b are the variables declared in class. A handle is created for covergroup with a user-defined name, here that is 'cg'. using handle name an object is created using the `new` function. a and b variables are randomized using `handle.randomize` function during this randomization, the cover group is triggered using the `sample` function, and functional coverage is displayed using the `group_handle.get_inst_coverage()` function.    
+Here a cover group is defined inside the module whereas the variable are declared inside the class. c1 and c2 are the labels given to the cover points, p.a and p.b are the variables declared in class. A handle is created for covergroup with a user-defined name, here that is 'cg'. using handle name an object is created using the `new` function. a and b variables are randomized using `handle.randomize` function during this randomization, the cover group is triggered using the `sample` function, and functional coverage is displayed using the `group_handle.get_inst_coverage()` function.    
 
 
 
@@ -416,7 +416,7 @@ Here variable a can have 8 values that is [0-7] and variable 'b' can have 2 valu
 
 
 -------------------------------------------------------------------------------------------------------------------------------------------------------
-### Cross Coverage   
+### Cross Coverage :  
 
 Cross Coverage is specified between the cover points or variables. Cross coverage is specified using the cross construct.    
 Expressions cannot be used directly in a cross. cross coverage can be measured for two or more cover points at the same time. if we are measuring cross coverage of a variable with N values, and of another with M values, internally there will be N * M  bins to store all the combinations of 'NM'.
@@ -447,13 +447,31 @@ When we are performing cross operation on cover points it considers individual c
 
 
      
- Here variable a and b can have 2 values that is either 0 or 1 and the cross values are the combination of two   
-* During 1st iteration a=1 and b=0; coverage of c1 is (1/2)*100 = 50% ; coverage of c2 is (1/2)*100 = 50% ; coverage of c3 is (1/4)*100 = 25% ;  therefore average of c1, c2 and cross c3 is (50+50+25)/3 = 41.67%.  
-* During 2nd iteration a=1 and b=0; coverage of c1 is (1/2)*100 = 50% ; coverage of c2 is (1/2)*100 = 50% ; coverage of c3 is (1/4)*100 = 25% ;  therefore average of c1, c2 and cross c3 is (50+50+25)/3 = 41.67%.    
+ Here variable a and b can have 2 values that is either 0 or 1 and the cross values are the combination of two    
+* During 1st iteration a=1 and b=0; coverage of c1 is (1/2)*100 = 50% ; coverage of c2 is (1/2)*100 = 50% ; coverage of c3 is (1/4)*100 = 25% ;  therefore average of c1, c2 and cross c3 is (50+50+25)/3 = 41.67%.   
+ 
+* During 2nd iteration a=1 and b=0; coverage of c1 is (1/2)*100 = 50% ; coverage of c2 is (1/2)*100 = 50% ; coverage of c3 is (1/4)*100 = 25% ;  therefore average of c1, c2 and cross c3 is (50+50+25)/3 = 41.67%.   
+   
 * During 3rd iteration a=0 and b=1; coverage of c1 is (2/2)*100 = 100% ; coverage of c2 is (2/2)*100 = 100% ; coverage of c3 is (2/4)*100 = 50% ; 
 therefore average of c1, c2 and cross c3 is (100+100+50)/3 = 83.33%.   
+   
 * During 4th iteration a=1 and b=0; coverage of c1 is (2/2)*100 = 100% ; coverage of c2 is (2/2)*100 = 100% ; coverage of c3 is (2/4)*100 = 50% ; therefore average of c1, c2 and cross c3 is (100+100+50)/3 = 83.33%.   
-* During 5th iteration a=1 and b=1; coverage of c1 is (2/2)*100 = 100%  ; coverage of c2 is (2/2)*100 = 100% ; coverage of c3 is (3/4)*100 = 75% ; therefore average of c1, c2 and cross c3 is (100+100+75)/3 = 91.67%.   
+   
+* During 5th iteration a=1 and b=1; coverage of c1 is (2/2)*100 = 100%  ; coverage of c2 is (2/2)*100 = 100% ; coverage of c3 is (3/4)*100 = 75% ; therefore average of c1, c2 and cross c3 is (100+100+75)/3 = 91.67%.    
+  
+
+**NOTE :** Instead of using cover point's label in cross coverage, we can directly use cross function with the variables name. i,e instead of using "cross c1,c2" we can directly use "cross a, b", this variables implicitly creates two separate cover points for each a and b (similar to coverpoint c1 and c2). Then it creates another coverpoint with the combination of both a, b variables (similar to "cross c1,c2"). Finally coverage percentage is measured using the average of 2 implicitly created cover points and the cross coverpoint.          
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------
+ Cross Coverage  
+
+
+   
+
+
+
+
+
 
  
 
