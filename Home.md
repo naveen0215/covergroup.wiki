@@ -13,7 +13,49 @@ Each covergroup specification can include,
 
                covergroup covergroup_name ;    
                   .....  
-                endgroup     
+                endgroup    
+**Example :**  
+
+The below example shows declaration and execution of cover group.    
+  
+              covergroup cgrp;
+                  c1: coverpoint a;  
+                  c2: coverpoint b;  
+                endgroup  
+              cgrp cg =new();  
+
+              initial begin
+             repeat (5)begin
+               a=$random();
+               b=$random();
+               cg.sample();      
+                $display("a=%d ; b=%d ; coverage = %.2f",a,b,cg.get_inst_coverage());    
+
+A cover group is created and 'cgrp' is the instance given to the covergroup. c1 and c2 are the labels given to the cover points, and a and b are the variables declared. A handle is created for covergroup with a user-defined name, here that is 'cg'. using handle name an object is created using the `new` function. a and b variables are randomized to have different values for 5 iterations and during this randomization, the cover group is triggered using the `sample` function, and functional coverage is displayed using the `handle.get_inst_coverage()` function.  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+* During the first iteration a=0 and b=1, at this iteration cover points c1 and c2 coverages are calculated separately. The average of c1 and c2 is the instance coverage percentage. Here a and b can get four values that is from 0-3, out of 4 values only 1 value is assigned for 'a' variable therefore the percentage is (1/4)*100 = 25%. Similarly for b variable the coverage percentage is (1/4)*100 = 25%. Now, the average of c1 and c2 is (25+25)/2 = 25%.   
+  
+* During second iteration: a=1 and b=3 ; at this point two values out of four are already assigned to variable 'a' hence the coverage percentage is (2/4)*100 = 50% . similarly for 'b' variable coverage percentage is 50%. Now average is 50%.   
+
+* During the third iteration: a=1 and b=1, at this point a value is repeating with value 1. But this value 1 is already covered in the execution hence a has covered only 2 values out of 4, hence its coverage is (2/4)*100 = 50%. Similarly for variable 'b', 2 values are assigned out of 4 hence coverage is (2/4)*100 = 50%. Now average of c1 and c2 is (50+50)/2 = 50%.   
+
+* During fourth iteration a=1 and b=2; at this point variable 'a' has covered 2 values but variable b has covered 3 values out of 4. Hence, coverage for c1 = 50% and c2 = 75%. Now average of c1 and c2 is (50+75)/2 = 62.50% .  
+  
+* During fifth iteration a=1 and b=1 ;  a has covered 2 values and b has covered 3 values out of 4. Hence, coverage for c1 = 50% and c2 = 75%. Now average of c1 and c2 is (50+75)/2 = 62.50% .    
+  
 
 ### 1. Covergroup defined inside a module     
   
@@ -30,8 +72,54 @@ When we define a cover group inside a module it is easy to access data values an
               initial begin  
             covergroup_name = new();  
   
-            endclass   
+            endclass      
 
+
+**Example :**   
+    
+                           module cvgrp_inside_mod;
+                               covergroup cgrp ;
+                                     c1: coverpoint p.a;
+                                     c2: coverpoint p.b ;
+                                endgroup
+                                 cgrp cg;
+                           initial begin
+                              cg=new;
+                           repeat (5) begin
+                             void'(p.randomize);
+                             cg.sample();
+                             $display ("a=%d ; b=%d ; coverage =%.2f",p.a,p.b,cg.get_inst_coverage());     
+
+Here cover group is defined inside module where as the variable are declared inside class. c1 and c2 are the labels given to the cover points, p.a and p.b are the variables declared in class. A handle is created for covergroup with a user-defined name, here that is 'cg'. using handle name an object is created using the `new` function. a and b variables are randomized using `handle.randomize` function during this randomization, the cover group is triggered using the `sample` function, and functional coverage is displayed using the `group_handle.get_inst_coverage()` function.    
+
+
+
+
+
+
+
+
+
+
+
+Here variable a can have 4 values that is [0-3] and variable 'b' can have 8 values that is [0-7]. 
+* During 1st iteration a=0 and b=0; coverage of c1 is (1/4)*100 = 25% and coverage of c2 is (1/8)*100 = 12.5% ; therefore average of c1 and c2 is (25+
+12.5)/2 = 18.75%.   
+* During 2nd iteration a=0 and b=2; coverage of c1 is (1/4)*100 = 25% and coverage of c2 is (2/8)*100 = 25% ; therefore average of c1 and c2 is (25+
+25)/2 = 25%.    
+* During 3rd iteration a=1 and b=1; coverage of c1 is (2/4)*100 = 50% and coverage of c2 is (3/8)*100 = 37.5% ; therefore average of c1 and c2 is (50+
+37.5)/2 = 43.75%.   
+* During 4th iteration a=1 and b=1; coverage of c1 is (2/4)*100 = 50% and coverage of c2 is (3/8)*100 = 37.5% ; therefore average of c1 and c2 is (50+
+37.5)/2 = 43.75%.   
+* During 5th iteration a=2 and b=7; coverage of c1 is (3/4)*100 = 75% and coverage of c2 is (4/8)*100 = 50% ; therefore average of c1 and c2 is (75+
+50)/2 = 62.50%.   
+
+
+
+
+
+     
+  
 
 
 
@@ -50,10 +138,45 @@ A cover group inside a class can sample variables in that class as well as data 
                endgroup   
  
            endclass   
+ 
+
+**Example:**  
+  
+                              class pack;
+                                rand  bit [1:0] a;
+                                rand  bit [1:0] b;
+
+                                 covergroup cg;
+                                    c1: coverpoint a;
+                                    c2: coverpoint b;
+                                  endgroup
+                                  cg =new();
+                                 endclass
+
+                             pack p = new();   
+ Here cover group is define inside class. . A handle is created for covergroup with a user-defined name, here that is 'cg'. Instancing covergroup with handle name is not must inside class and module. An object is created using the `new` function. a and b variables are randomized using `handle.randomize` function during this randomization, the cover group is triggered using the `sample` function.  
 
 
 
 
+
+
+
+
+
+
+
+Here variables a and b can have 4 values that is [0-3]. 
+* During 1st iteration a=0 and b=2; coverage of c1 is (1/4)*100 = 25% and coverage of c2 is (1/4)*100 = 25% ; therefore average of c1 and c2 is (25+
+25)/2 = 25%.   
+* During 2nd iteration a=0 and b=1; coverage of c1 is (1/4)*100 = 25% and coverage of c2 is (2/4)*100 = 50% ; therefore average of c1 and c2 is (25+
+50)/2 = 37.50%.    
+* During 3rd iteration a=1 and b=0; coverage of c1 is (2/4)*100 = 50% and coverage of c2 is (3/4)*100 = 75% ; therefore average of c1 and c2 is (50+
+75)/2 = 62.50%.   
+* During 4th iteration a=0 and b=2; coverage of c1 is (2/4)*100 = 50% and coverage of c2 is (3/4)*100 = 75% ; therefore average of c1 and c2 is (50+
+75)/2 = 62.50%.   
+* During 5th iteration a=2 and b=0; coverage of c1 is (3/4)*100 = 75% and coverage of c2 is (3/4)*100 = 75% ; therefore average of c1 and c2 is (75+
+75)/2 = 75%.     
 
 
 
@@ -73,8 +196,44 @@ In general,
                           ...      
                         label N: coverpoint var N;     
                         endgroup        
-                      covergroup_name cg_inst = new();   
+                      covergroup_name cg_inst = new();      
 
+**Example:**    
+  
+                    class cover_group;
+                         rand bit [2:0]a;
+                         rand bit [1:0]b;
+                       endclass
+                      cover_group c=new();
+                   
+                       covergroup cgrp;
+                           c1: coverpoint c.a;
+                           c2: coverpoint c.b;
+                        endgroup 
+ 
+                       module outside;
+                         cgrp cg=new();
+                         initial begin
+                              repeat (5)begin
+                              void'(c.randomize());
+                               cg.sample();
+                              $display("a =%d b=%d; coverage %%= %0.2f",c.a,c.b,cg.get_inst_coverage());
+                          end    
+Here cover group is defined outside class and module where as the variable are declared inside class. A handle is created for class with a user-defined name, using handle name an object is created using the `new` function. Similarly a handle is created for covergroup with a user-defined name, here that is 'cg'. using handle name an object is created using the `new` function. cover group is then triggered using `sample` function and the variable a and b are randomized using `randomize `function.   
+
+
+
+ Here variable a can have 8 values that is [0-7] and variable 'b' can have 4 values that is [0-3]. 
+* During 1st iteration a=0 and b=2; coverage of c1 is (1/8)*100 = 12.5% and coverage of c2 is (1/4)*100 = 25% ; therefore average of c1 and c2 is (12.5+
+25)/2 = 18.75%.   
+* During 2nd iteration a=3 and b=1; coverage of c1 is (2/8)*100 = 25% and coverage of c2 is (2/4)*100 = 50% ; therefore average of c1 and c2 is (25+
+50)/2 = 37.5%.    
+* During 3rd iteration a=0 and b=0; coverage of c1 is (2/8)*100 = 25% and coverage of c2 is (3/4)*100 = 75% ; therefore average of c1 and c2 is (25+
+75)/2 = 50%.   
+* During 4th iteration a=6 and b=2; coverage of c1 is (3/8)*100 = 37.5% and coverage of c2 is (3/4)*100 = 75% ; therefore average of c1 and c2 is (37.5+
+75)/2 = 56.25%.   
+* During 5th iteration a=3 and b=0; coverage of c1 is (3/8)*100 = 37.5%  and coverage of c2 is (3/4)*100 = 75% ; therefore average of c1 and c2 is (37.5+
+75)/2 = 56.25%.   
 
 -------------------------------------------------------------------------------------------------------------------------------------------------------- 
 ### Triggering a cover group     
@@ -91,7 +250,39 @@ There are two ways to trigger coverage collection in a cover group:
                           coverpoint var;  
                     endgroup    
 
-When defining a covergroup, you need to give it a name and optionally provide a sampling event, which in this case is the positive edge of “clk” for var signal. In other words, when a valid instruction occurs, then sample the values on the var signals.  
+When defining a covergroup, you need to give it a name and optionally provide a sampling event, which in this case is the positive edge of “clk” for var signal. In other words, when a valid instruction occurs, then sample the values on the var signals.         
+**Example:**   
+
+                     bit clk;
+                    always #5 clk=~clk;
+                    covergroup cvgp @ (posedge clk);
+                         c1: coverpoint a;
+                         c2: coverpoint b;
+                       endgroup   
+To trigger the cover group we are using clock edges. In this example at every 5ns clock edge varies and during the positive edge of clock the cover group gets triggered and the values of cover points are sampled and randomized.  
+
+
+
+
+ Here variable a can have 8 values that is [0-7] and variable 'b' can have 2 values that is 0 and 1. 
+* During 1st iteration a=4 and b=1; coverage of c1 is (1/8)*100 = 12.5% and coverage of c2 is (1/2)*100 = 50% ; therefore average of c1 and c2 is (12.5+
+50)/2 = 31.25%.   
+* During 2nd iteration a=1 and b=0; coverage of c1 is (2/8)*100 = 25% and coverage of c2 is (2/2)*100 = 100% ; therefore average of c1 and c2 is (25+
+100)/2 = 62.50%.    
+* During 3rd iteration a=1 and b=0; coverage of c1 is (2/8)*100 = 25% and coverage of c2 is (2/2)*100 = 100% ; therefore average of c1 and c2 is (25+
+100)/2 = 68.75%.   
+* During 4th iteration a=3 and b=0; coverage of c1 is (3/8)*100 = 37.5% and coverage of c2 is (2/2)*100 = 100% ; therefore average of c1 and c2 is (37.5+100)/2 = 68.75%.   
+* During 5th iteration a=5 and b=0; coverage of c1 is (4/8)*100 = 50%  and coverage of c2 is (2/2)*100 = 100% ; therefore average of c1 and c2 is (50+
+100)/2 = 75%.  
+
+
+
+
+
+
+
+
+
 
 **2.**  Mention the `event `at which the covergroup should be sampled.       
 
@@ -102,11 +293,35 @@ When defining a covergroup, you need to give it a name and optionally provide a 
                 covergroup covergroup_name @ e; // e is an event name and can be triggered using ->e
                       label: coverpoint var;
                 endgroup     
-
-* The advantage of using an event over calling the sample method directly is that you may be able to use an existing event such as one triggered by an assertion.    
   
+**Example:  **
+               
+                   event e;
+                     covergroup cgrp @ e;
+                       c1 : coverpoint a;
+                       endgroup
+                      cgrp cg;
+                   initial begin
+                      cg = new();
+                  repeat (5)begin
+                      -> e;
+                      a=$random;
+                      $display("a = %0d ; coverage = %0.2f",a,cg.get_inst_coverage());
+                   end     
+
+Another method used to trigger the cover group is by using events. In this example an event 'e' is defined and triggered using ->e(event_name) this in turn triggers the covergroup and samples the values of every cover points. The advantage of using an event over calling the sample method directly is that you may be able to use an existing event such as one triggered by an assertion.  
+
+ 
 
 
+      
+Here variable a can have 4 values that is [0-3]. 
+* During 1st iteration a=0 ; coverage of c1 is (1/4)*100 = 25% . 
+* During 2nd iteration a=1 ; coverage of c1 is (2/4)*100 = 50% .
+* During 3rd iteration a=1 ; coverage of c1 is (2/4)*100 = 50% .
+* During 4th iteration a=3 ; coverage of c1 is (3/4)*100 = 75% .
+* During 5th iteration a=1 ; coverage of c1 is (3/4)*100 = 75% .
+ 
 
 
 
@@ -124,7 +339,32 @@ The most common reason for doing so is to turn off coverage till the specified c
                        coverpoint var iff (conditon) { //bins for var}  
                  endgroup      
 
-`iff` is similar to if condition. Whenever the condition inside `iff` is true then only it enters into the bins and checks for the coverage. If the condition is not satisfied or false the bins are ignored and the entire cover point will have (0.00%)zero coverage.    
+`iff` is similar to if condition. Whenever the condition inside `iff` is true then only it enters into the bins and checks for the coverage. If the condition is not satisfied or false the bins are ignored and the entire cover point will have (0.00%)zero coverage.  
+  
+**Example:**
+   
+                covergroup cvgrp @ (posedge clk);  
+                           c1: coverpoint a iff(b==2) {bins b1 = {4};  
+                                                       bins b2 = {5};}  
+                         endgroup   
+  
+In this example the coverpoint is defined for variable 'a' and only if the condition (b==2) is satisfied the coverpoint bins are executed. Here If b value is 2 then cover point bins are checked for their condition b1 and b2. Bin b1 is said to be hit/covered only if the variable 'a' is assigned with 4 and similarly bin b2 is said to be hit/covered only if the variable 'a' is assigned with 5. Finally it averages the coverage percentage of the bins and that is termed as overall coverage of that particular coverpoint.   
+
+
+
+
+ Here variable a can have 8 values that is [0-7] and variable 'b' can have 4 values that is [0-3].Coverage depends on explicitly defined bins. bins b1
+* During 1st iteration a=4 and b=1; checks for 'b' value; iff condition (b==2) is **False**, hence coverage of b1=0% and coverage of bin b2 =0% ; Average coverage of coverpoint is (0+0)/2 = 0.00%.   
+* During 2nd iteration a=1 and b=3; checks for 'b' value; iff condition (b==2) is **False**, hence coverage of b1=0% and coverage of bin b2 =0% ; Average coverage of coverpoint is (0+0)/2 = 0.00%.     
+* During 3rd iteration a=5 and b=1; checks for 'b' value; iff condition (b==2) is **False**, hence coverage of b1=0% and coverage of bin b2 =0% ; Average coverage of coverpoint is (0+0)/2 = 0.00%.     
+* During 4th iteration a=5 and b=2; checks for 'b' value; iff condition (b==2) is **True**, hence coverage of b1=0% and coverage of bin b2 =100% ; Average coverage of coverpoint is (0+100)/2 = 50%.  
+* During 5th iteration a=1 and b=1; checks for 'b' value; iff condition (b==2) is **False**, hence coverage of b1=0% and coverage of bin b2 =100% ; Average coverage of coverpoint is (0+100)/2 = 50%.  
+* During 6th iteration a=6 and b=1; checks for 'b' value; iff condition (b==2) is **False**, hence coverage of b1=0% and coverage of bin b2 =100% ; Average coverage of coverpoint is (0+100)/2 = 50%.  
+* During 7th iteration a=5 and b=0; checks for 'b' value; iff condition (b==2) is **False**, hence coverage of b1=0% and coverage of bin b2 =100% ; Average coverage of coverpoint is (0+100)/2 = 50%.  
+* During 8th iteration a=1 and b=2; checks for 'b' value; iff condition (b==2) is **True**, hence coverage of b1=0% and coverage of bin b2 =100% ; Average coverage of coverpoint is (0+100)/2 = 50%.  
+
+
+   
 
 **2.** Use the `start `and `stop `functions to control individual instances of cover groups.  
 
@@ -135,7 +375,13 @@ The most common reason for doing so is to turn off coverage till the specified c
                       else   
                         cg_inst.start();   
                  end   
-In the above example if and else statements are used to explain `start` and `stop` functions. This functions can be called anywhere within the procedural code. In general stop and start functions are defined in handle.start() or handle.stop() manner.     
+In the above example if and else statements are used to explain `start` and `stop` functions. This functions can be called anywhere within the procedural code. In general stop and start functions are defined in handle.start() or handle.stop() manner. 
+
+
+
+
+
+ 
 
 
 -------------------------------------------------------------------------------------------------------------------------------------------------------
