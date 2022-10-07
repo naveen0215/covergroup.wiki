@@ -447,7 +447,8 @@ When we are performing cross operation on cover points it considers individual c
 
 
      
- Here variable a and b can have 2 values that is either 0 or 1 and the cross values are the combination of two    
+ Here variable a and b can have 2 values that is either 0 or 1 and the cross values are the combination of two coverpoint values, they are {0,0}, {0,1}, 
+{1,0} and {1,1}.    
 * During 1st iteration a=1 and b=0; coverage of c1 is (1/2)*100 = 50% ; coverage of c2 is (1/2)*100 = 50% ; coverage of c3 is (1/4)*100 = 25% ;  therefore average of c1, c2 and cross c3 is (50+50+25)/3 = 41.67%.   
  
 * During 2nd iteration a=1 and b=0; coverage of c1 is (1/2)*100 = 50% ; coverage of c2 is (1/2)*100 = 50% ; coverage of c3 is (1/4)*100 = 25% ;  therefore average of c1, c2 and cross c3 is (50+50+25)/3 = 41.67%.   
@@ -463,7 +464,47 @@ therefore average of c1, c2 and cross c3 is (100+100+50)/3 = 83.33%.
 **NOTE :** Instead of using cover point's label in cross coverage, we can directly use cross function with the variables name. i,e instead of using "cross c1,c2" we can directly use "cross a, b", this variables implicitly creates two separate cover points for each a and b (similar to coverpoint c1 and c2). Then it creates another coverpoint with the combination of both a, b variables (similar to "cross c1,c2"). Finally coverage percentage is measured using the average of 2 implicitly created cover points and the cross coverpoint.          
 
 -------------------------------------------------------------------------------------------------------------------------------------------------------
- Cross Coverage  
+** Cross Coverage using both varibale and coverpoints:**    
+   
+**Example:**   
+                       covergroup cvgrp;
+                          c1: coverpoint a;
+                          c2: coverpoint b;
+                          c3: cross a,b;
+                        endgroup
+  In this example both coverpoint and cross are carried out on variables. Earlier we have seen cross between cover points and cross between the  variables but here we are performing cross between the variables as well as coverpoints for same variables.
+
+
+
+
+
+Here variable a and b can have 2 values that is either 0 or 1. Inside covergroup c1,c2 and c3 are cover points,c1 is coverpoint on variable 'a',c2 is coverpoint on variable 'b' and c3 is cross of a and b. Now there arises a conflict in the simulator. The conflict is variable 'a' and 'b' are already defined in cover points, hence we can directly write cross on those cover points c1 and c2. Other wise if we do not use the c1 and c2 then, the simulator will implicitly create another cover points on a and b along with cross of those variables. Therefore in total we will have 5 coverpoints.
+
+
+* During 1st iteration a=0 and b=1; coverage of c1 is (1/2)*100 = 50% ; coverage of c2 is (1/2)*100 = 50% ;In coverage of c3 implicitly coverpoints for a and b are generated. Hence, cover point c3 will split into 3 seperate parts, c3[0] is for a variable 'a' , c3[1] is for a variable 'b' and c3[2] is for cross of a and b.  
+>  coverage of c3: c3[0] is (1/2)*100 = 50% ; c3[1] is (1/2)*100 = 50% ; c3[2] is (1/4)*100 = 25% ;    
+The overall average for first iteration is (c1+c2+c3[0]+c3[1]+c3[2])/5;       that is **(50+50+50+50+25)/5 = 45%.**     
+* During 2nd iteration a=1 and b=1; coverage of c1 is (2/2)*100 = 100% ; coverage of c2 is (1/2)*100 = 50% ;   
+>  coverage of c3: c3[0] is (2/2)*100 = 100% ; c3[1] is (1/2)*100 = 50% ; c3[2] is (2/4)*100 = 50% ;   
+ The overall average for first iteration is (c1+c2+c3[0]+c3[1]+c3[2])/5;      that is **(100+50+100+50+50)/5 = 75%.**
+* During 3rd iteration a=1 and b=1; coverage of c1 is (2/2)*100 = 100% ; coverage of c2 is (1/2)*100 = 50% ;   
+>  coverage of c3: c3[0] is (2/2)*100 = 100% ; c3[1] is (1/2)*100 = 50% ; c3[2] is (2/4)*100 = 50% ;   
+ The overall average for first iteration is (c1+c2+c3[0]+c3[1]+c3[2])/5;    that is **(100+50+100+50+50)/5 = 75%.**    
+* During 4th iteration a=1 and b=0; coverage of c1 is (2/2)*100 = 100% ; coverage of c2 is (2/2)*100 = 100% ;   
+> * coverage of c3: c3[0] is (2/2)*100 = 100% ; c3[1] is (2/2)*100 = 100% ; c3[2] is (3/4)*100 = 75% ;   
+ The overall average for first iteration is (c1+c2+c3[0]+c3[1]+c3[2])/5;      that is **(100+100+100+100+75)/5 = 95%.**    
+* During 5th iteration a=1 and b=0; coverage of c1 is (2/2)*100 = 100% ; coverage of c2 is (2/2)*100 = 100% ;   
+>  coverage of c3: c3[0] is (2/2)*100 = 100% ;  c3[1] is (2/2)*100 = 100% ; c3[2] is (3/4)*100 = 75% ;    
+The overall average for first iteration is (c1+c2+c3[0]+c3[1]+c3[2])/5;    that is **(100+100+100+100+75)/5 = 95%.**    
+
+
+
+
+
+
+
+
+
 
 
    
