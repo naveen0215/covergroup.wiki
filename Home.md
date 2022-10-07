@@ -437,7 +437,24 @@ Expressions cannot be used directly in a cross. cross coverage can be measured f
                          endgroup
                           cg = new();  
 
-In this example the cross coverage is carried out between coverpoint c1 and c2. variable a and b are of single bit and hence it can have values either 0 or 1. After execution of c1 and c2, cross of those cover points are calculated by creating a*b implicit bins. Since a and b have 2 values each the cross of this variables will have (2*2)4 bins.  
+In this example the cross coverage is carried out between coverpoint c1 and c2. variable a and b are of single bit and hence it can have values either 0 or 1. After execution of c1 and c2, cross of those cover points are calculated by creating a*b implicit bins. Since a and b each have 2 values the cross of this variables will have (2*2) 4 bins.
+
+When we are performing cross operation on cover points it considers individual cover point's coverage percentage and the coverage percentage of N*M bins. Here coverpoint c1 and c2 percentages are calculated and then it calculates coverage for crossed 4 bins. The final coverage will be the average of all the 3 coverpoints.
+
+
+
+
+
+
+     
+ Here variable a and b can have 2 values that is either 0 or 1 and the cross values are the combination of two   
+* During 1st iteration a=1 and b=0; coverage of c1 is (1/2)*100 = 50% ; coverage of c2 is (1/2)*100 = 50% ; coverage of c3 is (1/4)*100 = 25% ;  therefore average of c1, c2 and cross c3 is (50+50+25)/3 = 41.67%.  
+* During 2nd iteration a=1 and b=0; coverage of c1 is (1/2)*100 = 50% ; coverage of c2 is (1/2)*100 = 50% ; coverage of c3 is (1/4)*100 = 25% ;  therefore average of c1, c2 and cross c3 is (50+50+25)/3 = 41.67%.    
+* During 3rd iteration a=0 and b=1; coverage of c1 is (2/2)*100 = 100% ; coverage of c2 is (2/2)*100 = 100% ; coverage of c3 is (2/4)*100 = 50% ; 
+therefore average of c1, c2 and cross c3 is (100+100+50)/3 = 83.33%.   
+* During 4th iteration a=1 and b=0; coverage of c1 is (2/2)*100 = 100% ; coverage of c2 is (2/2)*100 = 100% ; coverage of c3 is (2/4)*100 = 50% ; therefore average of c1, c2 and cross c3 is (100+100+50)/3 = 83.33%.   
+* During 5th iteration a=1 and b=1; coverage of c1 is (2/2)*100 = 100%  ; coverage of c2 is (2/2)*100 = 100% ; coverage of c3 is (3/4)*100 = 75% ; therefore average of c1, c2 and cross c3 is (100+100+75)/3 = 91.67%.   
+
  
 
 
