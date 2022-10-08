@@ -1,4 +1,4 @@
-In system, a verilog covergroup is a user-defined type that encapsulates the specifications of the coverage model. It must be instantiated for it to collect data. This is similar to a class, they can be defined once and instantiated multiple times at different places using `new` function.   
+In system verilog covergroup is a user-defined type, that encapsulates the specifications of the coverage model. It must be instantiated for it to collect data. This is similar to a class, they can be defined once and instantiated multiple times at different places using `new` function.   
 We generally use the sample function to trigger the coverage group explicitly. If we don't sample this cover group then functional coverage will term it as zero functions covered. 
    
 
@@ -31,10 +31,10 @@ The below example shows declaration and execution of cover group.
               cg.sample();      
               $display("a=%d ; b=%d ; coverage = %.2f",a,b,cg.get_inst_coverage());    
 
-A cover group is created and 'cgrp' is the instance given to the covergroup. c1 and c2 are the labels given to the cover points, and a and b are the variables declared. A handle is created for covergroup with a user-defined name, here that is 'cg'. using handle name an object is created using the `new` function. a and b variables are randomized to have different values for 5 iterations and during this randomization, the cover group is triggered using the `sample` function, and functional coverage is displayed using the `handle.get_inst_coverage()` function.  
+A cover group is created and 'cgrp' is the instance given to the covergroup. c1 and c2 are the labels given to the cover points, and a and b are the variables declared. A handle is created for covergroup with a user-defined name 'cg'. Using handle name an object is created using the `new` function. a and b variables are randomized to have different values for 5 iterations and during this randomization, the cover group is triggered using the `sample` function, and functional coverage is displayed using the `handle.get_inst_coverage()` function.  
 
 
-
+Below figure shows the output of a simple coverage group.   
 
 
 
@@ -47,20 +47,22 @@ A cover group is created and 'cgrp' is the instance given to the covergroup. c1 
 
 
 
-* During the first iteration a=0 and b=1, at this iteration cover points c1 and c2 coverages are calculated separately. The average of c1 and c2 is the instance coverage percentage. Here a and b can get four values that is from 0-3, out of 4 values only 1 value is assigned for 'a' variable therefore the percentage is (1/4)*100 = 25%. Similarly for b variable the coverage percentage is (1/4)*100 = 25%. Now, the average of c1 and c2 is (25+25)/2 = 25%.   
+* During the first iteration a=0 and b=1, at this iteration cover points c1 and c2 coverages are calculated separately. The average of c1 and c2 is the instance coverage percentage. Here a and b can have four values that are from 0-3, out of 4 values only value 0 is assigned for 'a' variable , therefore the percentage is (1/4)*100 = 25%. Similarly, for b variable value 1 is assigned, so the coverage percentage is (1/4)*100 = 25%. Now, the average of c1 and c2 is (25+25)/2 = 25%.   
   
-* During second iteration: a=1 and b=3 ; at this point two values out of four are already assigned to variable 'a' hence the coverage percentage is (2/4)*100 = 50% . similarly for 'b' variable coverage percentage is 50%. Now average is 50%.   
+* During second iteration: a=1 and b=3 ; at this point two values out of four are assigned to variable 'a' hence the coverage percentage is (2/4)*100 = 50% . Similarly for 'b' variable coverage percentage is 50%. Now the average of cover points c1 and c2 are (50+50)/2 = 50%.   
 
-* During the third iteration: a=1 and b=1, at this point a value is repeating with value 1. But this value 1 is already covered in the execution hence a has covered only 2 values out of 4, hence its coverage is (2/4)*100 = 50%. Similarly for variable 'b', 2 values are assigned out of 4 hence coverage is (2/4)*100 = 50%. Now average of c1 and c2 is (50+50)/2 = 50%.   
+* During the third iteration: a=1 and b=1, at this point 'a' value is repeating with value 1. But this value 1 is already covered in the execution during 2nd iteration hence 'a' has covered only 2 values out of 4, hence its coverage is (2/4)*100 = 50%. Similarly for variable 'b', value 1 is covered during 1st iteration, so 2 values are assigned out of 4, hence coverage is (2/4)*100 = 50%. Now average of c1 and c2 is (50+50)/2 = 50%.   
 
-* During fourth iteration a=1 and b=2; at this point variable 'a' has covered 2 values but variable b has covered 3 values out of 4. Hence, coverage for c1 = 50% and c2 = 75%. Now average of c1 and c2 is (50+75)/2 = 62.50% .  
+* During fourth iteration a=1 and b=2; at this point variable 'a' has covered 2 values but variable 'b' has covered 3 values out of 4. Hence, coverage for c1 = 50% and c2 = 75%. Now average of c1 and c2 is (50+75)/2 = 62.50% .  
   
-* During fifth iteration a=1 and b=1 ;  a has covered 2 values and b has covered 3 values out of 4. Hence, coverage for c1 = 50% and c2 = 75%. Now average of c1 and c2 is (50+75)/2 = 62.50% .    
+* During fifth iteration a=1 and b=1 ;  'a' has covered 2 values and 'b' has covered 3 values out of 4. Hence, coverage for c1 = 50% and c2 = 75%. Now average of c1 and c2 is (50+75)/2 = 62.50% .    
   
 ![cvgrgp1](https://user-images.githubusercontent.com/113417083/194684320-ece37a14-9f1e-4c6a-9467-16939dca6c23.png)  
 
 
+**NOTE:** To have higher coverage percentage, increase number of iterations, so the probability of covering all the functions are more.     
 
+  
 ### 1. Covergroup defined inside a module     
   
 When we define a cover group inside a module it is easy to access data values and there is no need for instantiation and handle creatioin, instead we can use the covergroup_name to execute the respective coverpoints. In order to use cover group we need to create an object using `new` function.   
@@ -94,7 +96,7 @@ When we define a cover group inside a module it is easy to access data values an
                              cg.sample();
                              $display ("a=%d ; b=%d ; coverage =%.2f",p.a,p.b,cg.get_inst_coverage());     
 
-Here a cover group is defined inside the module whereas the variable are declared inside the class. c1 and c2 are the labels given to the cover points, p.a and p.b are the variables declared in class. A handle is created for covergroup with a user-defined name, here that is 'cg'. using handle name an object is created using the `new` function. a and b variables are randomized using `handle.randomize` function during this randomization, the cover group is triggered using the `sample` function, and functional coverage is displayed using the `group_handle.get_inst_coverage()` function.    
+Here a cover group is defined inside the module whereas the variable are declared inside the class. c1 and c2 are the labels given to the cover points, p.a and p.b are the variables declared in class. A handle is created for covergroup with a user-defined name 'cg'. Using handle name an object is created using the `new` function. 'a' and 'b' variables are randomized using `class_handle.randomize` function during this randomization, the cover group is triggered using the `sample` function, and functional coverage is displayed using the `group_handle.get_inst_coverage()` function.    
 
 
 
@@ -114,7 +116,7 @@ Here variable a can have 4 values that is [0-3] and variable 'b' can have 8 valu
 25)/2 = 25%.    
 * During 3rd iteration a=1 and b=1; coverage of c1 is (2/4)*100 = 50% and coverage of c2 is (3/8)*100 = 37.5% ; therefore average of c1 and c2 is (50+
 37.5)/2 = 43.75%.   
-* During 4th iteration a=1 and b=1; coverage of c1 is (2/4)*100 = 50% and coverage of c2 is (3/8)*100 = 37.5% ; therefore average of c1 and c2 is (50+
+* During 4th iteration a=0 and b=2; coverage of c1 is (2/4)*100 = 50% and coverage of c2 is (3/8)*100 = 37.5% ; therefore average of c1 and c2 is (50+
 37.5)/2 = 43.75%.   
 * During 5th iteration a=2 and b=7; coverage of c1 is (3/4)*100 = 75% and coverage of c2 is (4/8)*100 = 50% ; therefore average of c1 and c2 is (75+
 50)/2 = 62.50%.   
@@ -131,9 +133,9 @@ Here variable a can have 4 values that is [0-3] and variable 'b' can have 8 valu
 
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
-### Covergroup defined inside a class   
+### 2. Covergroup defined inside a class   
 
-A cover group inside a class can sample variables in that class as well as data values from embedded objects. If the covergroup is defined in a class, it is known as the embedded cover group. Embedded covergroup can be called outside the class with handle.covergroup_name , here handle is of the class object.  
+A cover group inside a class can sample variables in that class as well as data values from embedded objects. If the covergroup is defined in a class, it is known as the embedded cover group. Embedded covergroup can be called outside the class with class_handle.covergroup_name .
   
 * **Syntax:**  
 
@@ -161,7 +163,7 @@ A cover group inside a class can sample variables in that class as well as data 
                                  endclass
 
                              pack p = new();   
- Here cover group is define inside class. . A handle is created for covergroup with a user-defined name, here that is 'cg'. Instancing covergroup with handle name is not must inside class and module. An object is created using the `new` function. a and b variables are randomized using `handle.randomize` function during this randomization, the cover group is triggered using the `sample` function.  
+ Here cover group is define inside class. . A handle is created for covergroup with a user-defined name 'cg'. Instancing covergroup with handle name is not required inside class and module, instead you can directly use the cover group name. An object is created using the `new` function. During randomization, 'a' and 'b' variables are randomized using `class_handle.randomize` function and the cover group is triggered using the `sample` function.  
 
 
 
@@ -195,9 +197,9 @@ Here variables a and b can have 4 values that is [0-3].
 
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
-### Covergroup defined outside class and module      
+### 3. Covergroup defined outside class and module      
 
-Cover group can be defined anywhere within the program, if we are defining covergroup outside module or class we need to instantiate it with a handle names and can be used anywhere inside program by creating an object to the specified handle using `new `function.  
+Cover group can be defined anywhere within the program, if we are defining covergroup outside module or class we need to instantiate it with a handle name and can be used anywhere inside program by creating an object to the handle using `new `function.  
  
 In general,     
 
@@ -229,7 +231,7 @@ In general,
                                cg.sample();
                               $display("a =%d b=%d; coverage %%= %0.2f",c.a,c.b,cg.get_inst_coverage());
                           end    
-Here cover group is defined outside class and module where as the variable are declared inside class. A handle is created for class with a user-defined name, using handle name an object is created using the `new` function. Similarly a handle is created for covergroup with a user-defined name, here that is 'cg'. using handle name an object is created using the `new` function. cover group is then triggered using `sample` function and the variable a and b are randomized using `randomize `function.   
+Here cover group is defined outside class and module where as the variable are declared inside class. A handle is created for class with a user-defined name 'c', Using this handle name('c') an object is created using the `new` function. Similarly a handle is created for covergroup with a user-defined name 'cg'. Using this handle name an object is created using the `new` function. Cover group is then triggered using `sample` function and the variable a and b are randomized using `randomize `function.   
 
 ![out](https://user-images.githubusercontent.com/113417083/194684371-b375489a-6ac2-474a-a71d-dd6bf9e99549.png)
 
@@ -254,19 +256,19 @@ Here cover group is defined outside class and module where as the variable are d
 -------------------------------------------------------------------------------------------------------------------------------------------------------- 
 ### Triggering a cover group     
 
-Cover groups are generally triggered by the test bench. It is mandatory to trigger cover group for calculating the percentage of the functions covered. Incase if we don't trigger the cover group the measure of functionality covered will be not not calculated and hence by default it will display as (0.00%) zero percent covered.     
+Cover groups are generally triggered by the test bench. It is mandatory to trigger cover group for calculating the percentage of the functions covered. Incase if we don't trigger the cover group the measure of functionality covered will be not calculated and hence by default it will display as (0.00%) zero percent covered.     
 General way to trigger the cover group explicitly inside the procedural code is by using `sample` function.  
       
-There are two ways to trigger coverage collection in a cover group:       
+There are two different methods to trigger coverage collection in a cover group:       
 
 **1.**  Triggering cover group at respective clock edge.  
 * **Syntax :**
  
-                    covergroup covergroup_name @(posedge clk) ; // samples coverpoint at posedge clk        
+                    covergroup covergroup_name @(clkedge clk) ; // samples coverpoint at respective clk edge      
                           coverpoint var;  
                     endgroup    
 
-When defining a covergroup, you need to give it a name and optionally provide a sampling event, which in this case is the positive edge of “clk” for var signal. In other words, when a valid instruction occurs, then sample the values on the var signals.         
+Cover group is triggered during respective edge of clock and the cover points are taken into consideration.    
 **Example:**   
 
                      bit clk;
@@ -327,8 +329,7 @@ To trigger the cover group we are using clock edges. In this example at every 5n
                       $display("a = %0d ; coverage = %0.2f",a,cg.get_inst_coverage());
                    end     
 
-Another method used to trigger the cover group is by using events. In this example an event 'e' is defined and triggered using ->e(event_name) this in turn triggers the covergroup and samples the values of every cover points. The advantage of using an event over calling the sample method directly is that you may be able to use an existing event such as one triggered by an assertion.  
-
+Another method used to trigger the cover group is by using events. In this example an event 'e' is defined and triggered using ->e(event_name) this in turn triggers the covergroup and samples the values of every cover points. The advantage of using an event over calling the sample method directly is that you may be able to use an existing event.
  
 
 ![event](https://user-images.githubusercontent.com/113417083/194684399-e40bd952-6233-4ad4-bb0f-12440d079953.png)
@@ -491,7 +492,7 @@ therefore average of c1, c2 and cross c3 is (100+100+50)/3 = 83.33%.
 **NOTE :** Instead of using cover point's label in cross coverage, we can directly use cross function with the variables name. i,e instead of using "cross c1,c2" we can directly use "cross a, b", this variables implicitly creates two separate cover points for each a and b (similar to coverpoint c1 and c2). Then it creates another coverpoint with the combination of both a, b variables (similar to "cross c1,c2"). Finally coverage percentage is measured using the average of 2 implicitly created cover points and the cross coverpoint.          
 
 -------------------------------------------------------------------------------------------------------------------------------------------------------
-** Cross Coverage using both varibale and coverpoints:**    
+**Cross Coverage using both varibale and coverpoints:**    
    
 **Example:**   
                        covergroup cvgrp;
