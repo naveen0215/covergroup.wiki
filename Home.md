@@ -38,6 +38,7 @@ A cover group is created and 'cgrp' is the instance given to the covergroup. c1 
 
 
 
+![cvrgp](https://user-images.githubusercontent.com/113417083/194684314-4fb1ab71-7450-434d-8676-39fd4fd892fa.png)
 
 
 
@@ -56,6 +57,9 @@ A cover group is created and 'cgrp' is the instance given to the covergroup. c1 
   
 * During fifth iteration a=1 and b=1 ;  a has covered 2 values and b has covered 3 values out of 4. Hence, coverage for c1 = 50% and c2 = 75%. Now average of c1 and c2 is (50+75)/2 = 62.50% .    
   
+![cvgrgp1](https://user-images.githubusercontent.com/113417083/194684320-ece37a14-9f1e-4c6a-9467-16939dca6c23.png)  
+
+
 
 ### 1. Covergroup defined inside a module     
   
@@ -97,6 +101,7 @@ Here a cover group is defined inside the module whereas the variable are declare
 
 
 
+![in_mod](https://user-images.githubusercontent.com/113417083/194684338-2041eb18-f7dc-4af7-bbf7-2d0c237c7902.png)
 
 
 
@@ -119,6 +124,8 @@ Here variable a can have 4 values that is [0-3] and variable 'b' can have 8 valu
 
 
      
+![in_mod1](https://user-images.githubusercontent.com/113417083/194684343-33dec7c3-3129-4e54-85e5-e16806f9022e.png)
+
   
 
 
@@ -160,6 +167,7 @@ A cover group inside a class can sample variables in that class as well as data 
 
 
 
+![in_class](https://user-images.githubusercontent.com/113417083/194684349-7f5915ad-adb5-4e39-ba66-fc9a541d5c35.png)
 
 
 
@@ -181,6 +189,8 @@ Here variables a and b can have 4 values that is [0-3].
 
 
 
+
+![in_class1](https://user-images.githubusercontent.com/113417083/194684361-e5f96a94-2cca-49b3-a0af-d08823162d85.png)
 
 
 
@@ -221,6 +231,7 @@ In general,
                           end    
 Here cover group is defined outside class and module where as the variable are declared inside class. A handle is created for class with a user-defined name, using handle name an object is created using the `new` function. Similarly a handle is created for covergroup with a user-defined name, here that is 'cg'. using handle name an object is created using the `new` function. cover group is then triggered using `sample` function and the variable a and b are randomized using `randomize `function.   
 
+![out](https://user-images.githubusercontent.com/113417083/194684371-b375489a-6ac2-474a-a71d-dd6bf9e99549.png)
 
 
  Here variable a can have 8 values that is [0-7] and variable 'b' can have 4 values that is [0-3]. 
@@ -233,7 +244,12 @@ Here cover group is defined outside class and module where as the variable are d
 * During 4th iteration a=6 and b=2; coverage of c1 is (3/8)*100 = 37.5% and coverage of c2 is (3/4)*100 = 75% ; therefore average of c1 and c2 is (37.5+
 75)/2 = 56.25%.   
 * During 5th iteration a=3 and b=0; coverage of c1 is (3/8)*100 = 37.5%  and coverage of c2 is (3/4)*100 = 75% ; therefore average of c1 and c2 is (37.5+
-75)/2 = 56.25%.   
+75)/2 = 56.25%.    
+
+ 
+![out1](https://user-images.githubusercontent.com/113417083/194684375-ef7a95f1-bac8-40cc-a083-0fac23a3d700.png)  
+
+
 
 -------------------------------------------------------------------------------------------------------------------------------------------------------- 
 ### Triggering a cover group     
@@ -262,6 +278,7 @@ When defining a covergroup, you need to give it a name and optionally provide a 
 To trigger the cover group we are using clock edges. In this example at every 5ns clock edge varies and during the positive edge of clock the cover group gets triggered and the values of cover points are sampled and randomized.  
 
 
+![clkk](https://user-images.githubusercontent.com/113417083/194684392-dfa969c9-7598-4cfa-a133-fa03f9dddb82.png)
 
 
  Here variable a can have 8 values that is [0-7] and variable 'b' can have 2 values that is 0 and 1. 
@@ -277,6 +294,7 @@ To trigger the cover group we are using clock edges. In this example at every 5n
 
 
 
+![clk1](https://user-images.githubusercontent.com/113417083/194684395-a4613850-2ec9-4c58-8083-4635a7dd7850.png)
 
 
 
@@ -313,6 +331,7 @@ Another method used to trigger the cover group is by using events. In this examp
 
  
 
+![event](https://user-images.githubusercontent.com/113417083/194684399-e40bd952-6233-4ad4-bb0f-12440d079953.png)
 
       
 Here variable a can have 4 values that is [0-3]. 
@@ -324,6 +343,7 @@ Here variable a can have 4 values that is [0-3].
  
 
 
+![event report](https://user-images.githubusercontent.com/113417083/194684402-55400c5a-ea01-4cb1-9132-2823260a585e.png)
 
 
 --------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -351,6 +371,7 @@ The most common reason for doing so is to turn off coverage till the specified c
 In this example the coverpoint is defined for variable 'a' and only if the condition (b==2) is satisfied the coverpoint bins are executed. Here If b value is 2 then cover point bins are checked for their condition b1 and b2. Bin b1 is said to be hit/covered only if the variable 'a' is assigned with 4 and similarly bin b2 is said to be hit/covered only if the variable 'a' is assigned with 5. Finally it averages the coverage percentage of the bins and that is termed as overall coverage of that particular coverpoint.   
 
 
+![iff](https://user-images.githubusercontent.com/113417083/194684405-17ce5488-3892-467d-a417-321d77bdf479.png)
 
 
  Here variable a can have 8 values that is [0-7] and variable 'b' can have 4 values that is [0-3].Coverage depends on explicitly defined bins. bins b1
@@ -363,6 +384,7 @@ In this example the coverpoint is defined for variable 'a' and only if the condi
 * During 7th iteration a=5 and b=0; checks for 'b' value; iff condition (b==2) is **False**, hence coverage of b1=0% and coverage of bin b2 =100% ; Average coverage of coverpoint is (0+100)/2 = 50%.  
 * During 8th iteration a=1 and b=2; checks for 'b' value; iff condition (b==2) is **True**, hence coverage of b1=0% and coverage of bin b2 =100% ; Average coverage of coverpoint is (0+100)/2 = 50%.  
 
+![iff1](https://user-images.githubusercontent.com/113417083/194684406-d8742769-61e0-44d4-ad0a-98aa2580ec43.png)
 
    
 
@@ -399,6 +421,8 @@ In the above example if and else statements are used to explain `start` and `sto
 In this example the variables a and b are declared inside class. To access those variables from class we created an object with the handle (here handle for class is 's'). After triggering the covergroup the coverage percentage is getting displayed. If the coverage is beyond 65% the execution of coverage crop is stopped using `cg.stop` (group_handle_name.stop) function. Hence the coverage percentage will remain constant, even if new values are assigned to variables the coverpoint ignores those values and shows the previous percentage. Execution can be triggered and continued by using `cg.start` (group_handle.start) function.
 
 
+![image](https://user-images.githubusercontent.com/113417083/194685030-b8ec4a03-fd76-4e5e-9c42-ac5709e8f1ee.png)
+
 
 
 Here variable a can have 8 values that is [0-7] and variable 'b' can have 2 values that is 0 and 1. 
@@ -408,12 +432,14 @@ Here variable a can have 8 values that is [0-7] and variable 'b' can have 2 valu
 100)/2 = 62.50%.    
 * During 3rd iteration a=6 and b=0; coverage of c1 is (3/8)*100 = 37.5% and coverage of c2 is (2/2)*100 = 100% ; therefore average of c1 and c2 is (25+
 100)/2 = 68.75%.   
-* Execution of coverpoints are stopped and hence the coverage precentage remains unchanged. Even though new values of a and b are assigned they are ignored and coverage will not be calculated. 
+* Execution of coverpoints are stopped and hence the coverage percentage remains unchanged. Even though new values of a and b are assigned they are ignored and coverage will not be calculated. 
+
+
+![start_stop](https://user-images.githubusercontent.com/113417083/194685170-1ce209ce-4a9e-4a58-b4d8-65d768928146.png)
 
 
 
- 
-
+--
 
 -------------------------------------------------------------------------------------------------------------------------------------------------------
 ### Cross Coverage :  
@@ -444,6 +470,7 @@ When we are performing cross operation on cover points it considers individual c
 
 
 
+![cross1](https://user-images.githubusercontent.com/113417083/194684436-46f6cbce-a567-4c8b-bd52-47c31535206d.png)
 
 
      
@@ -475,6 +502,8 @@ therefore average of c1, c2 and cross c3 is (100+100+50)/3 = 83.33%.
   In this example both coverpoint and cross are carried out on variables. Earlier we have seen cross between cover points and cross between the  variables but here we are performing cross between the variables as well as coverpoints for same variables.
 
 
+
+![edit](https://user-images.githubusercontent.com/113417083/194684714-0f36180d-3173-49a6-905d-00b06d8879e4.png)
 
 
 
