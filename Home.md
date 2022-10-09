@@ -563,7 +563,8 @@ Here in this snippet the cover group options are defined for some particular cov
 
 
 **output:**   
-![option](https://user-images.githubusercontent.com/113417083/194762709-fe8e504d-4387-475e-a39f-51d552f28525.png)
+
+![option](https://user-images.githubusercontent.com/113417083/194764363-9f880683-cc79-4f2f-b3f9-754ee6e402cf.png)
 
  Here variable a can have 8 values that is [0-7] and variable 'b' can have 16 values that is [0-15].Coverage depends on the options used in different bins.
 * During 1st iteration a=0 and b=8; For cover point c1, values inside bins must be iterated for atleast 2 cycles till now no bin is covered. Hence coverage of c1 is (0/2)*100 = 0% ; coverage of c2 is (1/8) = 12.5% ; coverage of c3 is (auto[0]+auto[1])/2 ,therefore {1/2}*100 = 50% ; overall percentage = 18.75% (altered because of cover point c2). 
@@ -574,9 +575,11 @@ Here in this snippet the cover group options are defined for some particular cov
       
 * During 4th iteration a=3 and b=4; coverage of c1 is (1/2) = 50% ; coverage of c2 is (3/8) = 37.5% ; coverage of c3 is (2/2)*100 = 100 % ; overall percentage is 56.25% (altered because of cover point c2).  
    
-* During 5th iteration a=4 and b=4; coverage of c1 is (1/2) = 0% ; coverage of c2 is (4/8) = 50% ; coverage of c3 is (2/2)*100 = 100 % ; overall percentage is 62.50% (altered because of cover point c2).    
+* During 5th iteration a=4 and b=4; coverage of c1 is (1/2) = 0% ; coverage of c2 is (4/8) = 50% ; coverage of c3 is (2/2)*100 = 100 % ; overall percentage is 62.50% (altered because of cover point c2).     
 
 
+
+![option1](https://user-images.githubusercontent.com/113417083/194764263-074b7776-5bab-48f0-a4fe-09e671cc81ab.png)
 
 
    
