@@ -409,13 +409,13 @@ In the above example if and else statements are used to explain `start` and `sto
                   module cvgrp_start_stop;
                              cgrp cg;
                       initial begin
-                          c = new();
+                          cg = new();
                           for(int i=0;i<6;i++) begin
                                void'(s.randomize());
                                cg.sample();
                                 $display("a=%d ; b=%d ; coverage = %0.2f",s.a,s.b,cg.get_inst_coverage());
-                                if (c.get_inst_coverage()>65)begin
-                                c.stop;
+                                if (cg.get_inst_coverage()>65)begin
+                                cg.stop;
                                  $display("if coverage%% is greater than 65%%,stop executing covergroup");
                                end
                             end
@@ -446,29 +446,36 @@ Here variable a can have 8 values that is [0-7] and variable 'b' can have 2 valu
 ### Cross Coverage :  
 
 Cross Coverage is specified between the cover points or variables. Cross coverage is specified using the cross construct.    
-Expressions cannot be used directly in a cross. cross coverage can be measured for two or more cover points at the same time. if we are measuring cross coverage of a variable with N values, and of another with M values, internally there will be N * M  bins to store all the combinations of 'NM'.
+Expressions cannot be used directly in a cross. cross coverage can be measured for two or more cover points at the same time. If we are measuring cross coverage of a variable with N values, and of another with M values, internally there will be N * M  bins to store all the combinations of 'NM'.
 
 **Syntax:**   
 
-                     covergroup covergroup_name;
-                             label1: coverpoint var1;
-                             label2: coverpoint var2;
-                             label3:cross label1,label2;
-                       endgroup
-**Example:**  
+                     covergroup covergroup_name;     
+                             label1: coverpoint var1;        
+                             label2: coverpoint var2;         
+                             label3:cross label1,label2;             
+                       endgroup     
+      
+**Example - 1:**   
     
-                        covergroup cg;
-                            c1: coverpoint a;
-                            c2: coverpoint b;
-                            c3: cross c1,c2;
+                        covergroup cg;    
+                            c1: coverpoint a;          
+                            c2: coverpoint b;    
+                            c3: cross c1,c2;       
                          endgroup
                           cg = new();  
 
-In this example the cross coverage is carried out between coverpoint c1 and c2. variable a and b are of single bit and hence it can have values either 0 or 1. After execution of c1 and c2, cross of those cover points are calculated by creating a*b implicit bins. Since a and b each have 2 values the cross of this variables will have (2*2) 4 bins.
+In this example the cross coverage is carried out between coverpoint c1 and c2. variable a and b are of single bit and hence it can have values either 0 or 1. After execution of c1 and c2, cross of those cover points are calculated by using cross keyword. Since variable 'a' and 'b' each can have 2 values, the cross of this can have combination of a and b i,e { {0,1} , {0,1} , {1,0}, {1,1} }.    
+ 
+**Example 2:**   
 
-When we are performing cross operation on cover points it considers individual cover point's coverage percentage and the coverage percentage of N*M bins. Here coverpoint c1 and c2 percentages are calculated and then it calculates coverage for crossed 4 bins. The final coverage will be the average of all the 3 coverpoints.
+                     covergroup cvgrp;   
+                         c1:cross a,b;   
+                     endgroup   
+                     cvgrp  cg = new();   
 
-
+Instead of writing 3 lines of code for cross coverage on cover points(cross c1,c2), we can directly write that in one code using cross of variable names(cross a,b).
+Using cross construct for variables will implicitly creates an individual cover points on variable 'a', on variable 'b' and a cross of variable a and b. This is just similar to the previous example 1. Hence the output of example 1 and example 2 remains same.  
 
 
 ![cross1](https://user-images.githubusercontent.com/113417083/194684436-46f6cbce-a567-4c8b-bd52-47c31535206d.png)
@@ -486,30 +493,27 @@ therefore average of c1, c2 and cross c3 is (100+100+50)/3 = 83.33%.
    
 * During 4th iteration a=1 and b=0; coverage of c1 is (2/2)*100 = 100% ; coverage of c2 is (2/2)*100 = 100% ; coverage of c3 is (2/4)*100 = 50% ; therefore average of c1, c2 and cross c3 is (100+100+50)/3 = 83.33%.   
    
-* During 5th iteration a=1 and b=1; coverage of c1 is (2/2)*100 = 100%  ; coverage of c2 is (2/2)*100 = 100% ; coverage of c3 is (3/4)*100 = 75% ; therefore average of c1, c2 and cross c3 is (100+100+75)/3 = 91.67%.    
-  
+* During 5th iteration a=1 and b=1; coverage of c1 is (2/2)*100 = 100%  ; coverage of c2 is (2/2)*100 = 100% ; coverage of c3 is (3/4)*100 = 75% ; therefore average of c1, c2 and cross c3 is (100+100+75)/3 = 91.67%.     
 
-**NOTE :** Instead of using cover point's label in cross coverage, we can directly use cross function with the variables name. i,e instead of using "cross c1,c2" we can directly use "cross a, b", this variables implicitly creates two separate cover points for each a and b (similar to coverpoint c1 and c2). Then it creates another coverpoint with the combination of both a, b variables (similar to "cross c1,c2"). Finally coverage percentage is measured using the average of 2 implicitly created cover points and the cross coverpoint.          
+NOTE : If we define cover points on some variables, and a cross on that variables, then there arises a warning.    
 
--------------------------------------------------------------------------------------------------------------------------------------------------------
-**Cross Coverage using both varibale and coverpoints:**    
+**Warning Example:**    
+
+                        covergroup cvgrp;      
+                         c1: coverpoint a;         
+                         c2: coverpoint b;           
+                         c3: cross a,b;          
+                        endgroup            
+
+  In this example both coverpoint and cross are carried out on same variables. Earlier we have seen cross between cover points and cross between the variables but here we are performing cross on variables whose cover points are already defined explicitly.  
    
-**Example:**   
-                       covergroup cvgrp;
-                          c1: coverpoint a;
-                          c2: coverpoint b;
-                          c3: cross a,b;
-                        endgroup
-  In this example both coverpoint and cross are carried out on variables. Earlier we have seen cross between cover points and cross between the  variables but here we are performing cross between the variables as well as coverpoints for same variables.
-
-
+Now here a conflict arises in the simulator. The conflict is variable 'a' and 'b' are already defined in cover points, hence we can directly write cross on those cover points c1 and c2. Other wise if we don't need to use that c1 and c2 then, the simulator will implicitly create another cover points on a and b along with cross of those variables. Therefore in total we will have 5 cover points.
 
 ![edit](https://user-images.githubusercontent.com/113417083/194684714-0f36180d-3173-49a6-905d-00b06d8879e4.png)
 
 
 
-Here variable a and b can have 2 values that is either 0 or 1. Inside covergroup c1,c2 and c3 are cover points,c1 is coverpoint on variable 'a',c2 is coverpoint on variable 'b' and c3 is cross of a and b. Now there arises a conflict in the simulator. The conflict is variable 'a' and 'b' are already defined in cover points, hence we can directly write cross on those cover points c1 and c2. Other wise if we do not use the c1 and c2 then, the simulator will implicitly create another cover points on a and b along with cross of those variables. Therefore in total we will have 5 coverpoints.
-
+Here variable a and b can have 2 values that is either 0 or 1. Inside covergroup c1,c2 and c3 are cover points. c3 will generate 3 coverpoint c3[0] ,  c3[1] and c3[2] implicitly.
 
 * During 1st iteration a=0 and b=1; coverage of c1 is (1/2)*100 = 50% ; coverage of c2 is (1/2)*100 = 50% ;In coverage of c3 implicitly coverpoints for a and b are generated. Hence, cover point c3 will split into 3 seperate parts, c3[0] is for a variable 'a' , c3[1] is for a variable 'b' and c3[2] is for cross of a and b.  
 >  coverage of c3: c3[0] is (1/2)*100 = 50% ; c3[1] is (1/2)*100 = 50% ; c3[2] is (1/4)*100 = 25% ;    
@@ -545,20 +549,22 @@ This option specifies the number of bins that should be created by coverpoint, o
 For example, if there is a variable whose values ranges from 0-7(3-bit), during cover group execution there will be 8 bins generated implicitly. But that  can be altered and user can set the number the of bins by using `option.auto_bin_max`. If option.auto_bin_max=2, only 2 bins are created implicitly instead of 8 bins and whose range are [0:3] for auto[0] and [4:7] for auto[1].   
 
 **3. weight :**    
-This options specifies the weightage of a particular coverpoint by multiplying the weight value with the cover point percantage. Using this option accounts for overall coverage percentage but not for coverpoint percentage. If we specify option.weight=0 , we are making that cover point percentage to be multiplied with 0, then that coverpoint percentage will be zero. 
-By default the weight of cover point is 1.
-* overall percentage is given by formula = sum of all cover point/sum of all weights.
+This options specifies the weightage of a particular coverpoint by multiplying the weight value with the cover point percantage. Using this option accounts for overall coverage percentage but not for coverpoint percentage. If we specify option.weight=0 , we are making that cover point percentage to be multiplied with 0, then that coverpoint percentage will be zero.   
+By default the weight of cover point is 1.   
+
+* overall percentage is given by formula = sum of all cover point/sum of all weights.  
+
 Where, sum of all cover point refers to addition of all cover points multiplied with its weight.
 .       sum  of all weights refer to the addition of weights of all cover points.
 
 **Example:**  
 
                        covergroup cgrp;
-                          c1: coverpoint s.a {bins b1 = {1};
-                                         bins b2 ={3};
-                                         option.at_least=2;}
-                          c2: coverpoint s.a {option.weight=2;}
-                          c3: coverpoint s.b{option.auto_bin_max=2;}
+                          c1: coverpoint s.a {bins b1 = {1};    
+                                         bins b2 ={3};   
+                                         option.at_least=2;}    
+                          c2: coverpoint s.a {option.weight=2;}     
+                          c3: coverpoint s.b{option.auto_bin_max=2;}   
                         endgroup   
 
 Here in this snippet the cover group options are defined for some particular cover points. `option.at_least `considers only that values which have covered atleast for 2 cycles , `option.weight` is defined for cover point c2 which alters the overall coverage by multiplying the coverpoint percent with 2 and `option.auto_bin_max` is used to generate only 2 bins for the coverpoint c3. The range of first bin is from [0:7] and second bin is [8:15]. 
