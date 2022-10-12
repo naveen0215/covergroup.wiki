@@ -562,23 +562,22 @@ Where, sum of all cover point refers to addition of all cover points multiplied 
                         endgroup   
 
 Here in this snippet the cover group options are defined for some particular cover points. `option.at_least `considers only that values which have covered atleast for 2 cycles , `option.weight` is defined for cover point c2 which alters the overall coverage by multiplying the coverpoint percent with 2 and `option.auto_bin_max` is used to generate only 2 bins for the coverpoint c3. The range of first bin is from [0:7] and second bin is [8:15]. 
-In this example, weight of c1 is 1(default_value) , weight if c2 is 2(specified using option) and the weight of c3 is 1(default_value).  
+In this example, weight of c1 is 1(default_value) , weight of c2 is 2(specified using option) and the weight of c3 is 1(default_value).  
 
 **output:**   
 
 ![option](https://user-images.githubusercontent.com/113417083/194764363-9f880683-cc79-4f2f-b3f9-754ee6e402cf.png)
 
- Here variable a can have 8 values that is [0-7] and variable 'b' can have 16 values that is [0-15].Coverage depends on the options used in different bins.
-* During 1st iteration a=0 and b=8; For cover point c1, values inside bins must be iterated for atleast 2 cycles till now no bin is covered. Hence coverage of c1 is (0/2)*100 = 0% ; coverage of c2 is (1/8) = 12.5%  and for over all percentage (12.5*2) i,e 50% ; coverage of c3 is (auto[0]+auto[1])/2 ,therefore {1/2}*100 = 50% ; overall percentage (0+25+50)/4 = 18.75%
+ Here variable a can have 8 values that is [0-7] and variable 'b' can have 16 values that is [0-15].Coverage depends on the options used in different coverpoints.
+* During 1st iteration a=0 and b=8; For cover point c1, values inside bins must be iterated for atleast 2 cycles till now no bin is covered. Hence coverage of c1 is (0/2)*100 = 0% ; coverage of c2 is (1/8) = 12.5%  {for over all percentage (12.5*2) i,e 25%}; coverage of c3 is (auto[0]+auto[1])/2 ,therefore {1/2}*100 = 50% ; overall percentage is sum of coverpoints/sum of weigth ,(0+25+50)/4 = 18.75%
 
- * During 2nd iteration a=1 and b=6; coverage of c1 is (0/2) = 0% ; coverage of c2 is (2/8) = 25% ; coverage of c3 is (2/2)*100 = 100 % ; overall percentage is 37.50% (altered because of cover point c2).  
+ * During 2nd iteration a=1 and b=6; coverage of c1 is (0/2) = 0% ; coverage of c2 is (2/8) = 25% {for over all percentage (25*2) i,e 50% }; coverage of c3 is (2/2)*100 = 100 % ; overall percentage is (0+50+100)/4= 37.50% . 
  
-* During 3rd iteration a=1 and b=8; coverage of c1 is (1/2) = 50% ; coverage of c2 is (3/8) = 37.5% ; coverage of c3 is (2/2)*100 = 100 % ; overall percentage is 50% (altered because of cover point c2).   
-      
-* During 4th iteration a=3 and b=4; coverage of c1 is (1/2) = 50% ; coverage of c2 is (3/8) = 37.5% ; coverage of c3 is (2/2)*100 = 100 % ; overall percentage is 56.25% (altered because of cover point c2).  
-   
-* During 5th iteration a=4 and b=4; coverage of c1 is (1/2) = 0% ; coverage of c2 is (4/8) = 50% ; coverage of c3 is (2/2)*100 = 100 % ; overall percentage is 62.50% (altered because of cover point c2).     
-
+ * During 3rd iteration a=1 and b=8; coverage of c1 is (1/2) = 50% ; coverage of c2 is (2/8) = 25% {for over all percentage (25*2) i,e 50% }; coverage of c3 is (2/2)*100 = 100 % ; overall percentage is (50+50+100)/4= 50% .    
+ 
+* During 4th iteration a=3 and b=4; coverage of c1 is (1/2) = 50% ; coverage of c2 is (3/8) = 37.5% {for over all percentage (37.5*2) i,e 75% }; coverage of c3 is (2/2)*100 = 100 % ; overall percentage is (50+75+100)/4 = 56.25% 
+ 
+* During 5th iteration a=4 and b=4; coverage of c1 is (1/2) = 50% ; coverage of c2 is (4/8) = 50% {for over all percentage (50*2) i,e 100% }; coverage of c3 is (2/2)*100 = 100 % ; overall percentage is (50+100+100)/4 = 62.50% 
 
 
 ![option1](https://user-images.githubusercontent.com/113417083/194764263-074b7776-5bab-48f0-a4fe-09e671cc81ab.png)
