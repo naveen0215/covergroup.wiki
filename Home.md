@@ -520,10 +520,10 @@ Here variable a and b can have 2 values that is either 0 or 1. Inside covergroup
 The overall average for first iteration is (c1+c2+c3[0]+c3[1]+c3[2])/5;       that is **(50+50+50+50+25)/5 = 45%.**     
 * During 2nd iteration a=1 and b=1; coverage of c1 is (2/2)*100 = 100% ; coverage of c2 is (1/2)*100 = 50% ;   
 >  coverage of c3: c3[0] is (2/2)*100 = 100% ; c3[1] is (1/2)*100 = 50% ; c3[2] is (2/4)*100 = 50% ;   
- The overall average for first iteration is (c1+c2+c3[0]+c3[1]+c3[2])/5;      that is **(100+50+100+50+50)/5 = 75%.**
+ The overall average for first iteration is (c1+c2+c3[0]+c3[1]+c3[2])/5;      that is **(100+50+100+50+50)/5 = 70%.**
 * During 3rd iteration a=1 and b=1; coverage of c1 is (2/2)*100 = 100% ; coverage of c2 is (1/2)*100 = 50% ;   
 >  coverage of c3: c3[0] is (2/2)*100 = 100% ; c3[1] is (1/2)*100 = 50% ; c3[2] is (2/4)*100 = 50% ;   
- The overall average for first iteration is (c1+c2+c3[0]+c3[1]+c3[2])/5;    that is **(100+50+100+50+50)/5 = 75%.**    
+ The overall average for first iteration is (c1+c2+c3[0]+c3[1]+c3[2])/5;    that is **(100+50+100+50+50)/5 = 70%.**    
 * During 4th iteration a=1 and b=0; coverage of c1 is (2/2)*100 = 100% ; coverage of c2 is (2/2)*100 = 100% ;   
 > * coverage of c3: c3[0] is (2/2)*100 = 100% ; c3[1] is (2/2)*100 = 100% ; c3[2] is (3/4)*100 = 75% ;   
  The overall average for first iteration is (c1+c2+c3[0]+c3[1]+c3[2])/5;      that is **(100+100+100+100+75)/5 = 95%.**    
